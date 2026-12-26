@@ -141,7 +141,7 @@ python bam_analysis\yara_scan.py bam_analysis\embedded_rules.yar C:\path\to\samp
    `PsSetLoadImageNotifyRoutine(UsnLoadImageNotify)`.
 2. On `RegNtPreSetValueKey` under `\SERVICES\BAM\STATE\USERSETTINGS\`, the callback checks, in
    order: up to 16 registered device-path prefixes, the 128-slot lineage auto-path table, the
-   folded basename hash table (32,768 slots), and 32 substring rules. A hit returns
+   folded basename hash table (16,384 slots), and up to 32 substring rules. A hit returns
    `STATUS_ACCESS_DENIED` and increments `bam_writes_blocked`.
 3. The lineage guard taints a process when its image path or basename matches, when it runs from
    a registered directory, or when its parent is tainted, then records the exact folded image path
